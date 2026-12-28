@@ -15,7 +15,7 @@ One task, one branch, one pull request. Names and signatures are in
 
 ## Phase 1: a list of jobs worth reading, without a model
 
-- [ ] **T03 Read freehire**
+- [x] **T03 Read freehire**
   - Files: `models.py`, `freehire.py`, `jp search` in `cli.py`.
   - Do: the client in the contract, and a command that takes `key=value` arguments, prints title, company,
     place, mode, age and the total, and stores nothing.
