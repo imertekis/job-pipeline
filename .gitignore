@@ -1,0 +1,15 @@
+# Private: the real CV, the database, every generated application
+/data/
+.env
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Editors and Claude Code
+.vscode/
+.idea/
+.claude/settings.local.json

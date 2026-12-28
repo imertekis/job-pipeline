@@ -1,0 +1,84 @@
+# A made-up candidate. Your real file lives in data/master_cv.yaml, outside git.
+# Every fact has an id. The model can only point at ids; the words stay as written here.
+
+basics:                       # never sent to the model
+  name: {en: Eleni Demou, el: Ελένη Δήμου}
+  email: eleni@example.com
+  phone: "+30 210 000 0000"
+  city: {en: "Thessaloniki, Greece", el: Θεσσαλονίκη}
+  links: [github.com/example]
+
+education:
+  - id: edu-uni
+    title: {en: BSc in Computer Science, el: Πτυχίο Πληροφορικής}
+    org: {en: Demo University, el: Πανεπιστήμιο Demo}
+    dates: {en: "2019 - 2024", el: "2019 - 2024"}
+
+projects:
+  - id: proj-clinic
+    title: {en: clinic-desk, el: clinic-desk}
+    org: {en: Personal project, el: Προσωπικό project}
+    dates: {en: "2026", el: "2026"}
+    bullets:
+      - id: clinic-api
+        text:
+          en: Built 14 REST endpoints with Java 21 and Spring Boot for appointments and patients.
+          el: Υλοποίησα 14 REST endpoints με Java 21 και Spring Boot για ραντεβού και ασθενείς.
+        skills: [sk-java, sk-spring]
+      - id: clinic-db
+        text:
+          en: Designed a PostgreSQL schema of 9 tables with versioned Flyway migrations.
+          el: Σχεδίασα σχήμα PostgreSQL με 9 πίνακες και migrations με Flyway.
+        alt:
+          data:
+            en: Modelled 9 PostgreSQL tables, with every schema change kept as versioned SQL.
+            el: Μοντελοποίησα 9 πίνακες PostgreSQL, με κάθε αλλαγή του σχήματος σε SQL με έκδοση.
+        skills: [sk-sql]
+      - id: clinic-docker
+        text:
+          en: Packaged the database with Docker Compose, so the project starts with one command.
+          el: Έστησα τη βάση με Docker Compose, ώστε το project να ξεκινά με μία εντολή.
+        skills: [sk-docker]
+  - id: proj-buses
+    title: {en: bus-delays, el: bus-delays}
+    org: {en: University project, el: Εργασία πανεπιστημίου}
+    dates: {en: "2025", el: "2025"}
+    bullets:
+      - id: buses-pandas
+        text:
+          en: Cleaned 120,000 rows of public bus data with Python and pandas and charted the delays per line.
+          el: Καθάρισα 120.000 γραμμές δημόσιων δεδομένων με Python και pandas και έβγαλα τις καθυστερήσεις ανά γραμμή.
+        skills: [sk-python, sk-sql]
+
+experience:
+  - id: exp-office
+    title: {en: Office assistant, el: Υπάλληλος γραφείου}
+    org: {en: Demo Travel Agency, el: Ταξιδιωτικό Γραφείο Demo}
+    dates: {en: "2022 - 2023", el: "2022 - 2023"}
+    bullets:
+      - id: office-phone
+        text:
+          en: Answered customers by phone and email and kept their records in Excel.
+          el: Εξυπηρετούσα πελάτες στο τηλέφωνο και με email και τηρούσα τα στοιχεία τους σε Excel.
+        skills: [sk-excel]
+
+certificates:
+  - id: cert-english
+    title: {en: English C2, el: Αγγλικά C2}
+    org: {en: Demo Institute, el: Demo Institute}
+    dates: {en: "2018", el: "2018"}
+
+military: []
+
+skills:
+  - {id: sk-java, name: Java, slugs: [java], evidence: [clinic-api]}
+  - {id: sk-spring, name: Spring Boot, slugs: [spring], evidence: [clinic-api]}
+  - {id: sk-sql, name: SQL (PostgreSQL), slugs: [sql, postgresql], evidence: [clinic-db]}
+  - {id: sk-docker, name: Docker, slugs: [docker], evidence: [clinic-docker]}
+  - {id: sk-python, name: "Python, pandas", slugs: [python, pandas], evidence: [buses-pandas]}
+  - {id: sk-excel, name: Excel, slugs: [excel], evidence: [office-phone]}
+
+variants:
+  engineer: {sections: [projects, experience, education, skills, certificates, military], max_bullets: 6}
+  data: {sections: [projects, education, skills, experience, certificates, military], max_bullets: 6}
+  office: {sections: [experience, education, certificates, skills, projects, military], max_bullets: 4}

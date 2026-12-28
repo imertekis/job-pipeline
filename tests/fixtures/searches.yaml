@@ -1,0 +1,60 @@
+# A frozen copy for the tests, so that you can change config/searches.yaml freely. If a task adds or renames
+# a key there, do the same here.
+
+# What to ask freehire for. Every value is text, so numbers and true/false need quotes.
+# Valid values: https://freehire.me/docs/api (or GET /jobs/facets).
+# `jp fetch` adds open_within_days by itself: at least a week, more if the last good run is older.
+
+defaults:
+  category: software_engineering,backend,fullstack,devops,sre,embedded,it_support,data_engineering,data_science,data_analytics,business_analysis,ml_ai,ai_engineering
+  seniority: intern,junior
+  # Half of the postings state no level and a third state no years. Without the two
+  # `include_unspecified` lines they vanish.
+  seniority_include_unspecified: "true"
+  experience_years_max: "2"
+  experience_include_unspecified: "true"
+
+profiles:
+  # The metro area includes Kalamaria, Evosmos, Stavroupoli, Sykies, Pylaia...
+  # No work_mode here: one in three local postings does not state it.
+  - name: thessaloniki
+    params:
+      metros: "Thessaloníki (GR)"
+
+  - name: greece-remote
+    params:
+      countries: GR
+      work_mode: remote
+
+  # Remote for all of Europe or the world. Without the exclusions, 19 in 20 results are remote jobs
+  # tied to one other country. (Jobs that name Greece among others come from greece-remote.)
+  - name: worldwide-remote
+    params:
+      regions: eu,global
+      work_mode: remote
+      countries_exclude: at,be,bg,br,ca,ch,cy,cz,de,dk,ee,es,fi,fr,gb,hr,hu,ie,in,it,lt,lu,lv,mt,nl,no,pl,pt,ro,rs,se,si,sk,tr,ua,us
+
+  # "other" is what freehire could not file: 4 in 10 local postings. Most are shops, hospitals and
+  # hotels, so rules.yaml keeps only the titles with a word you care about.
+  - name: thessaloniki-other
+    params:
+      metros: "Thessaloníki (GR)"
+      category: other
+
+  - name: greece-remote-other
+    params:
+      countries: GR
+      work_mode: remote
+      category: other
+
+  # Office and support jobs. Delete both if you do not want them.
+  - name: office-thessaloniki
+    params:
+      metros: "Thessaloníki (GR)"
+      category: administration,operations,support
+
+  - name: office-remote
+    params:
+      countries: GR
+      work_mode: remote
+      category: administration,operations,support

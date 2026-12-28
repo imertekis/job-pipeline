@@ -1,0 +1,51 @@
+[project]
+name = "job-pipeline"
+version = "0.1.0"
+description = "Finds, scores and prepares job applications from the freehire public API. A person approves and sends every one."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ioakeim Mertekis" }]
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=2.25",
+    "docxtpl>=0.20",
+    "httpx2>=2.18",
+    "pandas>=3.1",
+    "pydantic>=2.14",
+    "pydantic-settings>=2.16",
+    "pyperclip>=1.11",
+    "pypdf>=7.4",
+    "pyyaml>=6.0",
+    "rich>=15.0",
+    "typer>=0.30",
+]
+
+[project.scripts]
+jp = "job_pipeline.cli:app"
+
+[dependency-groups]
+dev = ["pre-commit>=4.7", "pytest>=9.2", "ruff>=0.17"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+# PLW1514 catches every open() without an encoding, which breaks Greek text on Windows.
+select = ["E", "F", "I", "UP", "B", "SIM", "PTH", "RUF", "PLW1514"]
+# RUF001-003 flag ordinary Greek letters as look-alikes of Latin ones.
+ignore = ["RUF001", "RUF002", "RUF003"]

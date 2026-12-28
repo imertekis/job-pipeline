@@ -1,0 +1,19 @@
+# Install once per computer: uv run pre-commit install
+# Everything runs from the project's own environment, so there is one version of ruff, not two.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --no-sync ruff check --fix
+        language: system
+        types_or: [python, pyi]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --no-sync ruff format
+        language: system
+        types_or: [python, pyi]
+      - id: private-details
+        name: no contact details or API keys
+        entry: uv run --no-sync python scripts/check_private.py
+        language: system

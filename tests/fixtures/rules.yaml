@@ -1,0 +1,94 @@
+# A frozen copy for the tests, so that you can change config/rules.yaml freely. If a task adds or renames
+# a key there, do the same here.
+
+# Everything you may want to tune without touching code.
+
+# Prices and names: https://platform.claude.com/docs/en/about-claude/pricing
+models:
+  match: {name: claude-haiku-5-5, effort: low}
+  cv: {name: claude-sonnet-5-6, effort: low}
+  letter: {name: claude-sonnet-5-6, effort: medium}
+
+max_jobs_per_day: 200         # hard stop for LLM calls
+max_packages_per_day: 5       # few and good
+
+prefilter:
+  home_country: gr
+  home_metros: ["Thessaloníki (GR)"]
+  allowed_languages: [en, el]
+  max_experience_years: 2
+  max_age_days: 45
+  blocked_seniority: [senior, lead, staff, principal, c_level]
+  blocked_title_words: [senior, sr, lead, principal, staff, architect, head of, director]
+  # For postings without a category: keep only titles with one of these. A star is any ending.
+  uncategorized_title_words:
+    [developer, programmer, software, engineer, data, analyst, python, java, web, devops, it, ict, ai,
+     qa, tester, back office, πληροφορικ*, προγραμματιστ*, λογισμικ*, γραμματει*, διοικητικ*]
+
+scoring:
+  min_fit: 50                 # below this, nothing else can save a job
+  shortlist: 60
+  blocker_cap: 30             # best fit a job with a blocker can get
+  fresh_days: 30
+  # In the order you ranked them: low competition, future, remote or hybrid, fit.
+  # Fit weighs more than its rank because it is also what gets you the interview.
+  weights: {competition: 0.30, fit: 0.25, prospects: 0.20, work_mode: 0.15, freshness: 0.10}
+  requirement_weight: {must: 3, nice: 1}
+  credit: {met: 1.0, partial: 0.5, missing: 0.0}
+  # How many people can apply. applied_count is useless for this: it is almost always 0.
+  pool: {local: 1.0, remote_home: 0.6, remote_many: 0.2}
+  # Your own view of which fields have a future.
+  prospects:
+    data_engineering: 1.0
+    ai_engineering: 1.0
+    backend: 0.9
+    software_engineering: 0.9
+    ml_ai: 0.9
+    data_analytics: 0.8
+    data_science: 0.8
+    fullstack: 0.8
+    devops: 0.8
+    business_analysis: 0.6
+    it_support: 0.4
+    default: 0.3
+  work_mode: {remote: 1.0, hybrid: 1.0, unknown: 0.6, onsite: 0.4}
+
+letter:
+  min_words: 110
+  max_words: 230
+  cliches:
+    - passionate
+    - thrilled
+    - perfect fit
+    - fast-paced
+    - proven track record
+    - i am excited
+    - με μεγάλο ενθουσιασμό
+    - δυναμικό περιβάλλον
+    - ιδανικός υποψήφιος
+  # freehire skill slugs whose name is also an everyday word: matched only when written like this.
+  exact_case:
+    ai: [AI]
+    c: [C]
+    excel: [Excel]
+    express: [Express, Express.js]
+    go: [Go, Golang]
+    r: [R]
+    react: [React]
+    rest: [REST, RESTful]
+    rust: [Rust]
+    spring: [Spring]
+    swift: [Swift]
+    unity: [Unity]
+  # Other ways people write a slug.
+  aliases:
+    ci-cd: [CI/CD]
+    cpp: ["C++"]
+    csharp: ["C#"]
+    dotnet: [.NET]
+    javascript: [JS]
+    kubernetes: [k8s]
+    nodejs: [Node.js]
+    postgresql: [Postgres]
+    powerbi: [Power BI]
+    typescript: [TS]

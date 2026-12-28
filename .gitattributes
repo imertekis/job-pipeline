@@ -1,0 +1,4 @@
+# Same line endings on Ubuntu and Windows
+* text=auto eol=lf
+*.docx binary
+*.pdf binary
